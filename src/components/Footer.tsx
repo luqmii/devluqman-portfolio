@@ -2,7 +2,7 @@
 
 import React, { useSyncExternalStore } from "react";
 import Link from "next/link";
-import { Mail, MessageCircle, ArrowUpRight } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { SITE_CONFIG } from "@/data/site";
 
@@ -29,111 +29,77 @@ export function Footer() {
   );
 
   return (
-    <footer className="relative border-t border-white/[0.08] bg-[#06080B]">
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F5B91B]/40 to-transparent"
-        aria-hidden="true"
-      />
-
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
-          {/* Brand & Description */}
-          <div className="lg:col-span-5 space-y-4">
-            <Logo subtitle="Full-Stack Web Developer" />
-            <p className="max-w-md text-sm leading-relaxed text-[#A1A1AA]">
-              Building responsive, high-performing websites, booking workflows,
-              and practical web applications for modern businesses worldwide.
+    <footer className="border-t border-[#E5E7EB] bg-white">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+          {/* Brand + Short Description */}
+          <div className="space-y-2.5 max-w-sm">
+            <Logo size="sm" />
+            <p className="text-xs leading-relaxed text-[#52525B] sm:text-sm">
+              Full-Stack Web Developer building modern websites, booking systems,
+              and practical web applications for businesses worldwide.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#F5B91B]/30 bg-[#F5B91B]/10 px-3 py-1 text-xs font-semibold text-[#F5B91B]">
-              <span>{SITE_CONFIG.experienceBadge}</span>
-              <span className="text-[#F5B91B]/50">•</span>
-              <span>{SITE_CONFIG.availabilityStatus}</span>
-            </div>
           </div>
 
-          {/* Quick Navigation */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F8FAFC]">
-              Quick Links
-            </h3>
-            <ul className="mt-4 grid grid-cols-2 gap-2.5 text-sm">
-              {SITE_CONFIG.navLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-[#A1A1AA] transition-colors hover:text-[#F5B91B]"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link
-                  href="/projects"
-                  className="text-[#A1A1AA] transition-colors hover:text-[#F5B91B]"
-                >
-                  All Projects
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {/* Navigation Links */}
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm font-medium">
+            {SITE_CONFIG.navLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="text-[#52525B] transition-colors hover:text-[#2563EB]"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/projects"
+              className="text-[#52525B] transition-colors hover:text-[#2563EB]"
+            >
+              All Projects
+            </Link>
+          </nav>
 
-          {/* Direct Contact & Social */}
-          <div className="lg:col-span-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F8FAFC]">
-              Connect Directly
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm">
-              <li>
-                <a
-                  href={SITE_CONFIG.contact.mailto}
-                  className="group inline-flex items-center gap-2.5 text-[#A1A1AA] transition-colors hover:text-[#F8FAFC]"
-                >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#11151B] text-[#F5B91B] group-hover:border-[#F5B91B]/40">
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span>{SITE_CONFIG.contact.email}</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE_CONFIG.contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2.5 text-[#A1A1AA] transition-colors hover:text-[#F8FAFC]"
-                >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#11151B] text-[#F5B91B] group-hover:border-[#F5B91B]/40">
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span>WhatsApp: {SITE_CONFIG.contact.whatsappDisplay}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE_CONFIG.contact.tiktokUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2.5 text-[#A1A1AA] transition-colors hover:text-[#F8FAFC]"
-                >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#11151B] text-[#F5B91B] group-hover:border-[#F5B91B]/40">
-                    <TikTokIcon className="h-4 w-4" />
-                  </span>
-                  <span>TikTok: {SITE_CONFIG.contact.tiktokHandle}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
-                </a>
-              </li>
-            </ul>
+          {/* Social & Direct Links */}
+          <div className="flex items-center gap-2.5">
+            <a
+              href={SITE_CONFIG.contact.mailto}
+              aria-label={`Email ${SITE_CONFIG.contact.email}`}
+              title={SITE_CONFIG.contact.email}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] bg-[#F5F6F8] text-[#171717] transition-all hover:border-[#2563EB]/40 hover:bg-[#EFF6FF] hover:text-[#2563EB]"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={SITE_CONFIG.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              title={`WhatsApp ${SITE_CONFIG.contact.whatsappDisplay}`}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] bg-[#F5F6F8] text-[#171717] transition-all hover:border-[#2563EB]/40 hover:bg-[#EFF6FF] hover:text-[#2563EB]"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={SITE_CONFIG.contact.tiktokUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`TikTok ${SITE_CONFIG.contact.tiktokHandle}`}
+              title={`TikTok ${SITE_CONFIG.contact.tiktokHandle}`}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] bg-[#F5F6F8] text-[#171717] transition-all hover:border-[#2563EB]/40 hover:bg-[#EFF6FF] hover:text-[#2563EB]"
+            >
+              <TikTokIcon className="h-4 w-4" />
+            </a>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-6 text-xs text-[#A1A1AA] sm:flex-row">
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-[#E5E7EB] pt-6 text-xs text-[#52525B] sm:flex-row sm:items-center">
           <p>
             &copy; {currentYear} DevLuqman ({SITE_CONFIG.developerName}). All rights
             reserved.
           </p>
-          <p className="text-[#A1A1AA]/80">
-            Crafted with Next.js, TypeScript &amp; Tailwind CSS
+          <p>
+            Built with Next.js, TypeScript &amp; Tailwind CSS
           </p>
         </div>
       </div>

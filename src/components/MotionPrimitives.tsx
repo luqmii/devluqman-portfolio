@@ -13,7 +13,7 @@ interface RevealProps {
 export function Reveal({
   children,
   delay = 0,
-  yOffset = 18,
+  yOffset = 14,
   className = "",
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -27,7 +27,6 @@ export function Reveal({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
-    // Only animate elements that start below the initial fold so SSR & first paint stay instant
     const rect = el.getBoundingClientRect();
     if (rect.top <= window.innerHeight * 0.95) {
       return;
@@ -43,14 +42,14 @@ export function Reveal({
             animate(
               el,
               { opacity: 1, y: 0 },
-              { duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] }
+              { duration: 0.42, delay, ease: [0.22, 1, 0.36, 1] }
             );
             observer.disconnect();
             break;
           }
         }
       },
-      { threshold: 0.05, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
     );
 
     observer.observe(el);
@@ -88,28 +87,35 @@ export function SectionHeader({
 
   return (
     <Reveal
-      className={`mb-10 flex flex-col gap-4 ${
+      className={`mb-8 flex flex-col gap-3 sm:mb-10 ${
         isCentered
-          ? "items-center text-center mx-auto max-w-2xl"
+          ? "mx-auto max-w-2xl items-center text-center"
           : "md:flex-row md:items-end md:justify-between"
       }`}
     >
-      <div className={isCentered ? "space-y-3" : "space-y-2.5 max-w-2xl"}>
-        {eyebrow ? (
-          <div
-            className={`inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F5B91B] ${
-              isCentered ? "justify-center" : ""
-            }`}
-          >
-            <span className="h-[2px] w-7 rounded-full bg-[#F5B91B]" aria-hidden="true" />
-            <span>{eyebrow}</span>
-          </div>
-        ) : null}
-        <h2 className="text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
-          {title}
-        </h2>
+      <div className={isCentered ? "space-y-2.5" : "max-w-2xl space-y-2"}>
+        <div
+          className={`flex flex-wrap items-center gap-2.5 ${
+            isCentered ? "justify-center" : ""
+          }`}
+        >
+          <h2 className="text-2xl font-bold tracking-tight text-[#171717] sm:text-3xl">
+            {title}
+          </h2>
+          {eyebrow ? (
+            <span
+              className="hidden h-[2px] w-7 rounded-full bg-[#2563EB] sm:inline-block"
+              aria-hidden="true"
+            />
+          ) : null}
+          {eyebrow ? (
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
+              {eyebrow}
+            </span>
+          ) : null}
+        </div>
         {description ? (
-          <p className="text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
+          <p className="text-sm leading-relaxed text-[#52525B] sm:text-base">
             {description}
           </p>
         ) : null}

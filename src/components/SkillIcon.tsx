@@ -51,7 +51,7 @@ export function SkillIcon({
         <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
           <rect width="26" height="26" x="3" y="3" rx="4" fill="#F7DF1E" />
           <path
-            fill="#11151B"
+            fill="#171717"
             d="M18.2 22.4c.5.9 1.2 1.5 2.4 1.5 1 0 1.7-.5 1.7-1.2 0-.8-.7-1.1-1.8-1.6l-.6-.3c-1.8-.8-3-1.7-3-3.7 0-1.9 1.4-3.3 3.6-3.3 1.6 0 2.7.5 3.5 1.9l-1.9 1.2c-.4-.8-.9-1.1-1.6-1.1-.7 0-1.2.5-1.2 1.1 0 .8.5 1.1 1.6 1.6l.6.3c2.1.9 3.3 1.8 3.3 3.9 0 2.2-1.8 3.5-4.1 3.5-2.3 0-3.8-1.1-4.5-2.5l2-1.3zm-8.5.2c.4.7.8 1.3 1.6 1.3.8 0 1.3-.3 1.3-1.6V14h2.5v8.4c0 2.5-1.5 3.7-3.7 3.7-2 0-3.1-1-3.7-2.2l2-1.3z"
           />
         </svg>
@@ -69,8 +69,8 @@ export function SkillIcon({
     case "react":
       return (
         <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-          <circle cx="16" cy="16" r="2.6" fill="#61DAFB" />
-          <g fill="none" stroke="#61DAFB" strokeWidth="1.7">
+          <circle cx="16" cy="16" r="2.7" fill="#0EA5E9" />
+          <g fill="none" stroke="#0EA5E9" strokeWidth="1.8">
             <ellipse cx="16" cy="16" rx="11.5" ry="4.5" />
             <ellipse
               cx="16"
@@ -92,18 +92,10 @@ export function SkillIcon({
     case "nextjs":
       return (
         <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-          <circle
-            cx="16"
-            cy="16"
-            r="13"
-            fill="#0F1319"
-            stroke="#F8FAFC"
-            strokeOpacity="0.28"
-            strokeWidth="1.2"
-          />
+          <circle cx="16" cy="16" r="13" fill="#171717" />
           <path
-            fill="#F8FAFC"
-            d="M12.2 21.5V10.5h2l6.9 9.5v-9.5h1.8v11h-1.9l-7-9.6v9.6h-1.8z"
+            fill="#FFFFFF"
+            d="M11.8 21.5V10.5h2l7.1 9.5v-9.5h1.8v11h-1.9l-7.1-9.6v9.6h-1.9z"
           />
         </svg>
       );
@@ -111,7 +103,7 @@ export function SkillIcon({
       return (
         <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
           <path
-            fill="#38BDF8"
+            fill="#0284C7"
             d="M16 8.5c-3.5 0-5.7 1.8-6.6 5.3 1.3-1.8 2.9-2.4 4.6-2 1 .3 1.7 1 2.5 1.8 1.3 1.3 2.7 2.8 5.9 2.8 3.5 0 5.7-1.8 6.6-5.3-1.3 1.8-2.9 2.4-4.6 2-1-.3-1.7-1-2.5-1.8-1.3-1.3-2.7-2.8-5.9-2.8zm-6.4 7.8c-3.5 0-5.7 1.8-6.6 5.3 1.3-1.8 2.9-2.4 4.6-2 1 .3 1.7 1 2.5 1.8 1.3 1.3 2.7 2.8 5.9 2.8 3.5 0 5.7-1.8 6.6-5.3-1.3 1.8-2.9 2.4-4.6 2-1-.3-1.7-1-2.5-1.8-1.3-1.3-2.7-2.8-5.9-2.8z"
           />
         </svg>
@@ -120,13 +112,8 @@ export function SkillIcon({
       return (
         <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
           <path
-            fill="#539E43"
+            fill="#43853D"
             d="M16 3L5 9.3v13.4L16 29l11-6.3V9.3L16 3z"
-          />
-          <path
-            fill="#F8FAFC"
-            d="M16 9.5l5.5 3.2v6.6L16 22.5l-5.5-3.2v-6.6L16 9.5z"
-            fillOpacity="0.18"
           />
           <text
             x="16"
@@ -134,28 +121,28 @@ export function SkillIcon({
             textAnchor="middle"
             fontSize="8.5"
             fontWeight="700"
-            fill="#F8FAFC"
+            fill="#FFFFFF"
           >
             JS
           </text>
         </svg>
       );
     case "apis":
-      return <Webhook className={`${className} text-[#F5B91B]`} aria-hidden="true" />;
+      return <Webhook className={`${className} text-[#2563EB]`} aria-hidden="true" />;
     case "sqlite":
-      return <Database className={`${className} text-[#38BDF8]`} aria-hidden="true" />;
+      return <Database className={`${className} text-[#0284C7]`} aria-hidden="true" />;
     case "auth":
-      return <Lock className={`${className} text-[#F5B91B]`} aria-hidden="true" />;
+      return <Lock className={`${className} text-[#2563EB]`} aria-hidden="true" />;
     case "dashboard":
       return (
-        <LayoutDashboard className={`${className} text-[#F5B91B]`} aria-hidden="true" />
+        <LayoutDashboard className={`${className} text-[#2563EB]`} aria-hidden="true" />
       );
     case "git":
-      return <GitBranch className={`${className} text-[#F05032]`} aria-hidden="true" />;
+      return <GitBranch className={`${className} text-[#EA580C]`} aria-hidden="true" />;
     case "vercel":
       return (
         <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-          <path fill="#F8FAFC" d="M16 5L28 26H4L16 5z" />
+          <path fill="#171717" d="M16 5L28 26H4L16 5z" />
         </svg>
       );
   }

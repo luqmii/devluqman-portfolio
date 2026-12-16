@@ -1,9 +1,7 @@
 import React from "react";
 import { SITE_CONFIG } from "@/data/site";
 import { AboutSection } from "@/sections/AboutSection";
-import { ApproachSection } from "@/sections/ApproachSection";
 import { ContactSection } from "@/sections/ContactSection";
-import { ExperienceSection } from "@/sections/ExperienceSection";
 import { HeroSection } from "@/sections/HeroSection";
 import { ProcessSection } from "@/sections/ProcessSection";
 import { ProjectsSection } from "@/sections/ProjectsSection";
@@ -35,11 +33,9 @@ export default function HomePage() {
       <HeroSection />
       <ProjectsSection />
       <AboutSection />
-      <ExperienceSection />
       <SkillsSection />
       <ServicesSection />
       <ProcessSection />
-      <ApproachSection />
       <ContactSection />
     </>
   );

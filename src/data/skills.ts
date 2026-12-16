@@ -127,7 +127,7 @@ export const EXPERIENCE_CAPABILITIES: ExperienceCapability[] = [
     icon: "dashboard",
   },
   {
-    title: "Booking and Ordering Workflows",
+    title: "Booking Workflows",
     description:
       "Creating step-by-step reservation flows, restaurant cart experiences, and service inquiry pipelines.",
     icon: "calendar",

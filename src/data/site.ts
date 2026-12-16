@@ -1,9 +1,22 @@
+function resolveSiteUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (configured) return configured.replace(/\/$/, "");
+
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProd) return `https://${vercelProd.replace(/\/$/, "")}`;
+
+  const vercelUrl = process.env.VERCEL_URL?.trim();
+  if (vercelUrl) return `https://${vercelUrl.replace(/\/$/, "")}`;
+
+  return "https://devluqman-portfolio.vercel.app";
+}
+
 export const SITE_CONFIG = {
   brand: "DevLuqman",
   developerName: "Muhammad Luqman",
   role: "Full-Stack Web Developer",
   location: "Pakistan",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://devluqman.vercel.app",
+  siteUrl: resolveSiteUrl(),
   title: "DevLuqman | Muhammad Luqman — Full-Stack Web Developer",
   description:
     "Full-Stack Web Developer from Pakistan with 1+ year of hands-on experience building modern responsive websites, custom web applications, booking workflows, and admin dashboards.",
@@ -29,8 +42,7 @@ export const SITE_CONFIG = {
   about: {
     heading: "A Developer Focused on Building Useful Digital Products.",
     paragraphs: [
-      "I'm Muhammad Luqman, a web developer from Pakistan with 1+ year of hands-on development experience. I have spent over a year learning, building and improving modern websites and custom web applications.",
-      "I work with modern web technologies to create responsive, user-friendly and functional digital experiences that solve real business problems.",
+      "I'm Muhammad Luqman, a web developer from Pakistan with 1+ year of hands-on development experience. I enjoy building modern websites and practical web applications that solve real business problems.",
     ],
     highlights: [
       "1+ Year Hands-on Experience",

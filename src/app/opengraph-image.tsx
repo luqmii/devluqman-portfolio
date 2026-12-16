@@ -17,11 +17,11 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#080A0D",
+          backgroundColor: "#FFFFFF",
           padding: "64px",
-          color: "#F8FAFC",
+          color: "#171717",
           backgroundImage:
-            "radial-gradient(circle at 85% 20%, rgba(245, 185, 27, 0.18), transparent 45%)",
+            "radial-gradient(circle at 88% 15%, rgba(37, 99, 235, 0.12), transparent 45%)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
@@ -30,21 +30,20 @@ export default function OpenGraphImage() {
               width: "56px",
               height: "56px",
               borderRadius: "14px",
-              background: "#11151B",
-              border: "2px solid #F5B91B",
+              background: "#2563EB",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontSize: "26px",
               fontWeight: 800,
-              color: "#F5B91B",
+              color: "#FFFFFF",
             }}
           >
             DL
           </div>
-          <div style={{ fontSize: "28px", fontWeight: 700, display: "flex" }}>
-            <span>Dev</span>
-            <span style={{ color: "#F5B91B" }}>Luqman</span>
+          <div style={{ fontSize: "28px", fontWeight: 800, display: "flex" }}>
+            <span style={{ color: "#171717" }}>Dev</span>
+            <span style={{ color: "#2563EB" }}>Luqman</span>
           </div>
         </div>
 
@@ -57,6 +56,7 @@ export default function OpenGraphImage() {
               maxWidth: "920px",
               display: "flex",
               flexWrap: "wrap",
+              color: "#171717",
             }}
           >
             I Build Websites That Help Businesses Grow.
@@ -64,7 +64,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "24px",
-              color: "#A1A1AA",
+              color: "#52525B",
               maxWidth: "850px",
             }}
           >
@@ -77,15 +77,15 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(255,255,255,0.1)",
+            borderTop: "1px solid #E5E7EB",
             paddingTop: "24px",
             fontSize: "20px",
           }}
         >
-          <div style={{ color: "#F5B91B", fontWeight: 700 }}>
+          <div style={{ color: "#2563EB", fontWeight: 700 }}>
             1+ Year Experience • Available for Freelance Work
           </div>
-          <div style={{ color: "#A1A1AA" }}>dolphinkhan698@gmail.com</div>
+          <div style={{ color: "#52525B" }}>dolphinkhan698@gmail.com</div>
         </div>
       </div>
     ),

@@ -39,15 +39,15 @@ export function SidrRtlPreview() {
   const content = COPY[lang];
 
   return (
-    <div className="rounded-2xl border border-[#F5B91B]/30 bg-[#11151B]/90 p-6 backdrop-blur-md">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
-          <Globe2 className="h-4 w-4 text-[#F5B91B]" aria-hidden="true" />
+    <div className="rounded-2xl border border-[#BFDBFE] bg-white p-6 shadow-[0_8px_28px_-14px_rgba(37,99,235,0.16)]">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4">
+        <div className="flex items-center gap-2 text-sm font-semibold text-[#171717]">
+          <Globe2 className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
           <span>Interactive Bilingual Layout Preview</span>
         </div>
 
         <div
-          className="inline-flex rounded-xl border border-white/10 bg-[#080A0D] p-1"
+          className="inline-flex rounded-xl border border-[#E5E7EB] bg-[#F5F6F8] p-1"
           role="group"
           aria-label="Preview language direction"
         >
@@ -56,8 +56,8 @@ export function SidrRtlPreview() {
             onClick={() => setLang("en")}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
               lang === "en"
-                ? "bg-[#F5B91B] text-[#080A0D]"
-                : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                ? "bg-[#2563EB] text-white"
+                : "text-[#52525B] hover:text-[#171717]"
             }`}
           >
             English (LTR)
@@ -67,8 +67,8 @@ export function SidrRtlPreview() {
             onClick={() => setLang("ar")}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
               lang === "ar"
-                ? "bg-[#F5B91B] text-[#080A0D]"
-                : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                ? "bg-[#2563EB] text-white"
+                : "text-[#52525B] hover:text-[#171717]"
             }`}
           >
             العربية (RTL)
@@ -79,38 +79,38 @@ export function SidrRtlPreview() {
       <div
         dir={content.dir}
         lang={lang}
-        className="rounded-xl border border-white/10 bg-[#080A0D] p-5 sm:p-6 transition-all"
+        className="rounded-xl border border-[#E5E7EB] bg-[#F5F6F8]/70 p-5 sm:p-6 transition-all"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-sm font-bold text-[#F5B91B]">{content.brand}</span>
-          <span className="rounded-full border border-[#F5B91B]/30 bg-[#F5B91B]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#F5B91B]">
+          <span className="text-sm font-bold text-[#2563EB]">{content.brand}</span>
+          <span className="rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#2563EB]">
             {content.badge}
           </span>
         </div>
 
-        <h3 className="mt-3 text-xl font-bold text-[#F8FAFC]">
+        <h3 className="mt-3 text-xl font-bold text-[#171717]">
           {content.headline}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+        <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
           {content.subcopy}
         </p>
 
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#11151B] p-3.5">
-            <Calendar className="h-4 w-4 shrink-0 text-[#F5B91B]" aria-hidden="true" />
+          <div className="flex items-center gap-3 rounded-xl border border-[#E5E7EB] bg-white p-3.5">
+            <Calendar className="h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
             <div>
-              <div className="text-[11px] text-[#A1A1AA]">{content.checkInLabel}</div>
-              <div className="text-xs font-semibold text-[#F8FAFC]">
+              <div className="text-[11px] text-[#52525B]">{content.checkInLabel}</div>
+              <div className="text-xs font-semibold text-[#171717]">
                 {content.checkInValue}
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#11151B] p-3.5">
-            <Users className="h-4 w-4 shrink-0 text-[#F5B91B]" aria-hidden="true" />
+          <div className="flex items-center gap-3 rounded-xl border border-[#E5E7EB] bg-white p-3.5">
+            <Users className="h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
             <div>
-              <div className="text-[11px] text-[#A1A1AA]">{content.guestsLabel}</div>
-              <div className="text-xs font-semibold text-[#F8FAFC]">
+              <div className="text-[11px] text-[#52525B]">{content.guestsLabel}</div>
+              <div className="text-xs font-semibold text-[#171717]">
                 {content.guestsValue}
               </div>
             </div>
@@ -118,8 +118,8 @@ export function SidrRtlPreview() {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs text-[#A1A1AA]">{content.note}</span>
-          <span className="inline-flex items-center rounded-xl bg-[#F5B91B] px-4 py-2 text-xs font-bold text-[#080A0D]">
+          <span className="text-xs text-[#52525B]">{content.note}</span>
+          <span className="inline-flex items-center rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white">
             {content.cta}
           </span>
         </div>

@@ -40,11 +40,11 @@ export async function generateMetadata({
 
 function CaseStudyFallback() {
   return (
-    <div className="bg-[#080A0D] py-12 sm:py-16 lg:py-20">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8 animate-pulse">
-        <div className="h-5 w-32 rounded bg-white/10" />
-        <div className="h-12 w-2/3 rounded bg-white/10" />
-        <div className="aspect-[16/9] w-full rounded-2xl bg-[#11151B]" />
+    <div className="bg-[#F5F6F8] py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-5xl space-y-8 px-4 sm:px-6 lg:px-8 animate-pulse">
+        <div className="h-5 w-32 rounded bg-[#E5E7EB]" />
+        <div className="h-12 w-2/3 rounded bg-[#E5E7EB]" />
+        <div className="aspect-[16/9] w-full rounded-2xl bg-white" />
       </div>
     </div>
   );
@@ -66,13 +66,13 @@ async function ProjectCaseStudyContent({
   const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
 
   return (
-    <div className="bg-[#080A0D] py-12 sm:py-16 lg:py-20">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-10">
+    <div className="bg-[#F5F6F8] py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-5xl space-y-10 px-4 sm:px-6 lg:px-8">
         {/* Top Breadcrumb */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#A1A1AA] transition-colors hover:text-[#F5B91B]"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#52525B] transition-colors hover:text-[#2563EB]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>All Projects</span>
@@ -81,8 +81,8 @@ async function ProjectCaseStudyContent({
           <span
             className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${
               project.isLiveDemo
-                ? "border border-[#F5B91B]/50 bg-[#F5B91B]/12 text-[#F5B91B]"
-                : "border border-white/15 bg-[#11151B] text-[#E4E4E7]"
+                ? "border border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB]"
+                : "border border-[#E5E7EB] bg-white text-[#52525B]"
             }`}
           >
             {project.badgeLabel}
@@ -91,16 +91,16 @@ async function ProjectCaseStudyContent({
 
         {/* Header */}
         <header className="space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F5B91B]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB]">
             {project.category}
           </p>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-5xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#171717] sm:text-5xl">
             {project.title}
           </h1>
-          <p className="text-lg font-medium text-[#E4E4E7] sm:text-xl">
+          <p className="text-lg font-semibold text-[#3F3F46] sm:text-xl">
             {project.subtitle}
           </p>
-          <p className="max-w-3xl text-base leading-relaxed text-[#A1A1AA]">
+          <p className="max-w-3xl text-base leading-relaxed text-[#52525B]">
             {project.summary}
           </p>
 
@@ -110,7 +110,7 @@ async function ProjectCaseStudyContent({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#F5B91B] px-5 py-3 text-sm font-bold text-[#080A0D] transition-colors hover:bg-[#FBBF24]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(37,99,235,0.55)] transition-colors hover:bg-[#1D4ED8]"
               >
                 <span>Open Live Demo</span>
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -119,7 +119,7 @@ async function ProjectCaseStudyContent({
 
             <Link
               href="/#contact"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#11151B] px-5 py-3 text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#F5B91B]/55 hover:text-[#F5B91B]"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-5 py-3 text-sm font-semibold text-[#171717] transition-colors hover:border-[#2563EB]/45 hover:text-[#2563EB]"
             >
               <span>Build Something Similar</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -128,7 +128,7 @@ async function ProjectCaseStudyContent({
         </header>
 
         {/* Hero Visual */}
-        <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#11151B] shadow-2xl">
+        <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_12px_36px_-16px_rgba(15,23,42,0.12)]">
           <div className="relative aspect-[16/9] w-full">
             <ProjectVisual project={project} priority />
           </div>
@@ -139,12 +139,12 @@ async function ProjectCaseStudyContent({
           {project.highlights.map((item) => (
             <div
               key={item.label}
-              className="rounded-2xl border border-white/[0.08] bg-[#11151B]/85 p-5"
+              className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-2xs"
             >
-              <div className="text-xs font-medium uppercase tracking-wider text-[#A1A1AA]">
+              <div className="text-xs font-medium uppercase tracking-wider text-[#52525B]">
                 {item.label}
               </div>
-              <div className="mt-1 text-base font-bold text-[#F5B91B]">
+              <div className="mt-1 text-base font-bold text-[#2563EB]">
                 {item.value}
               </div>
             </div>
@@ -156,23 +156,23 @@ async function ProjectCaseStudyContent({
 
         {/* Problem & Architecture */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-5 rounded-2xl border border-white/[0.08] bg-[#11151B]/80 p-6 space-y-3">
-            <h2 className="text-lg font-bold text-[#F8FAFC]">
+          <div className="space-y-4 rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-2xs lg:col-span-5">
+            <h2 className="text-lg font-bold text-[#171717]">
               Challenge &amp; Goal
             </h2>
-            <p className="text-sm leading-relaxed text-[#A1A1AA]">
+            <p className="text-sm leading-relaxed text-[#52525B]">
               {project.problemStatement}
             </p>
 
-            <div className="pt-3 border-t border-white/[0.07]">
-              <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#F5B91B]">
+            <div className="border-t border-[#E5E7EB] pt-4">
+              <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                 Technologies Used
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-md border border-[#F5B91B]/25 bg-[#F5B91B]/10 px-2.5 py-1 font-mono text-xs text-[#F5B91B]"
+                    className="rounded-md border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-1 font-mono text-xs font-medium text-[#2563EB]"
                   >
                     {tech}
                   </span>
@@ -181,10 +181,10 @@ async function ProjectCaseStudyContent({
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-2xl border border-white/[0.08] bg-[#11151B]/80 p-6 space-y-4">
+          <div className="space-y-4 rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-2xs lg:col-span-7">
             <div className="flex items-center gap-2">
-              <Layers className="h-5 w-5 text-[#F5B91B]" aria-hidden="true" />
-              <h2 className="text-lg font-bold text-[#F8FAFC]">
+              <Layers className="h-5 w-5 text-[#2563EB]" aria-hidden="true" />
+              <h2 className="text-lg font-bold text-[#171717]">
                 Solution &amp; Key Capabilities
               </h2>
             </div>
@@ -193,10 +193,10 @@ async function ProjectCaseStudyContent({
               {project.solutionArchitecture.map((point) => (
                 <li
                   key={point}
-                  className="flex items-start gap-2.5 text-sm leading-relaxed text-[#E4E4E7]"
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-[#3F3F46]"
                 >
                   <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#F5B91B]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]"
                     aria-hidden="true"
                   />
                   <span>{point}</span>
@@ -208,22 +208,22 @@ async function ProjectCaseStudyContent({
 
         {/* Core Workflow Breakdown */}
         <div className="space-y-4">
-          <h2 className="text-xl font-bold text-[#F8FAFC]">
+          <h2 className="text-xl font-bold text-[#171717]">
             Application Workflow
           </h2>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {project.userFlow.map((flow) => (
               <div
                 key={flow.step}
-                className="rounded-2xl border border-white/[0.08] bg-[#11151B]/85 p-5"
+                className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-2xs"
               >
-                <span className="inline-block rounded-lg border border-[#F5B91B]/35 bg-[#F5B91B]/10 px-2.5 py-1 font-mono text-xs font-bold text-[#F5B91B]">
+                <span className="inline-block rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-1 font-mono text-xs font-bold text-[#2563EB]">
                   {flow.step}
                 </span>
-                <h3 className="mt-3 text-base font-bold text-[#F8FAFC]">
+                <h3 className="mt-3 text-base font-bold text-[#171717]">
                   {flow.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#A1A1AA]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#52525B]">
                   {flow.detail}
                 </p>
               </div>
@@ -232,20 +232,20 @@ async function ProjectCaseStudyContent({
         </div>
 
         {/* Next Project Footer Nav */}
-        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#11151B]/90 p-6 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#BFDBFE] bg-white p-6 shadow-xs sm:flex-row sm:items-center">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#52525B]">
               Next Case Study
             </div>
-            <div className="mt-1 text-lg font-bold text-[#F8FAFC]">
+            <div className="mt-1 text-lg font-bold text-[#171717]">
               {nextProject.title} —{" "}
-              <span className="text-[#F5B91B]">{nextProject.subtitle}</span>
+              <span className="text-[#2563EB]">{nextProject.subtitle}</span>
             </div>
           </div>
 
           <Link
             href={`/projects/${nextProject.slug}`}
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#F5B91B] px-5 py-2.5 text-sm font-bold text-[#080A0D] transition-colors hover:bg-[#FBBF24]"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
           >
             <span>View {nextProject.title}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

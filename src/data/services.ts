@@ -35,7 +35,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: "restaurant-ordering",
-    title: "Restaurant Websites and Ordering Systems",
+    title: "Restaurant Websites and Ordering",
     description:
       "Appetizing digital menus paired with interactive carts and streamlined order management for hospitality brands.",
     deliverables: ["Interactive menu", "Cart management", "Order workflow"],

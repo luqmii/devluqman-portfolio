@@ -23,92 +23,95 @@ export function ProjectVisual({
   priority = false,
   compact = false,
 }: ProjectVisualProps) {
-  // Custom high-resolution UI mockup for AIRFIX (Service Management & Job Tracking)
+  // Clean Light Blue/White UI Mockup for AIRFIX
   if (project.slug === "airfix") {
     return (
-      <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#0B172A] via-[#0F1B2E] to-[#090D14] p-3.5 sm:p-4 select-none">
-        <div
-          className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-sky-400/20 blur-2xl"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -bottom-12 -left-10 h-36 w-36 rounded-full bg-[#F5B91B]/15 blur-2xl"
-          aria-hidden="true"
-        />
-
-        {/* Mock Browser Chrome */}
-        <div className="relative flex h-full flex-col rounded-xl border border-white/15 bg-[#0A111E]/90 shadow-2xl overflow-hidden">
-          <div className="flex items-center justify-between border-b border-white/10 bg-[#0F182A] px-3 py-2">
-            <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-rose-400/80" />
-              <span className="h-2 w-2 rounded-full bg-amber-400/80" />
-              <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+      <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#EFF6FF] via-[#F8FAFC] to-[#DBEAFE] p-3 select-none">
+        <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-[#CBD5E1] bg-white shadow-sm">
+          {/* Mock Browser Header */}
+          <div className="flex items-center justify-between gap-1.5 border-b border-[#E5E7EB] bg-[#F8FAFC] px-2.5 py-1.5">
+            <div className="flex shrink-0 items-center gap-1">
+              <span className="h-2 w-2 rounded-full bg-rose-400" />
+              <span className="h-2 w-2 rounded-full bg-amber-400" />
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
             </div>
-            <div className="flex items-center gap-1.5 rounded-md bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-mono text-sky-200">
-              <Wrench className="h-2.5 w-2.5 text-[#F5B91B]" aria-hidden="true" />
-              <span>airfix-service.vercel.app</span>
+            <div className="flex min-w-0 items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-1.5 py-0.5 font-mono text-[8.5px] font-medium text-[#2563EB]">
+              <Wrench className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">airfix-service.vercel.app</span>
             </div>
-            <span className="rounded bg-sky-500/20 px-1.5 py-0.5 text-[9px] font-semibold text-sky-300">
-              ADMIN
+            <span className="shrink-0 rounded bg-[#EFF6FF] px-1.5 py-0.5 text-[8px] font-bold text-[#2563EB]">
+              OPS
             </span>
           </div>
 
-          <div className="grid flex-1 grid-cols-12 gap-2.5 p-3">
-            {/* Mini Sidebar */}
-            <div className="col-span-4 hidden flex-col justify-between rounded-lg border border-white/[0.07] bg-white/[0.03] p-2 sm:flex">
-              <div className="space-y-1.5">
-                <div className="text-[10px] font-bold tracking-wide text-[#F8FAFC]">
-                  AIRFIX <span className="text-sky-400">OPS</span>
+          <div className="grid flex-1 grid-cols-12 gap-2 p-2.5">
+            {!compact ? (
+              <div className="col-span-4 hidden flex-col justify-between rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] p-2 sm:flex">
+                <div className="space-y-1">
+                  <div className="text-[9.5px] font-bold text-[#171717]">
+                    AIRFIX <span className="text-[#2563EB]">ADMIN</span>
+                  </div>
+                  <div className="rounded bg-[#2563EB] px-2 py-0.5 text-[8.5px] font-semibold text-white">
+                    Job Queue
+                  </div>
+                  <div className="rounded px-2 py-0.5 text-[8.5px] text-[#52525B]">
+                    Requests
+                  </div>
                 </div>
-                <div className="rounded bg-sky-500/20 px-2 py-1 text-[9px] font-medium text-sky-200">
-                  Job Queue
-                </div>
-                <div className="rounded px-2 py-1 text-[9px] text-[#A1A1AA]">
-                  Service Requests
-                </div>
-                <div className="rounded px-2 py-1 text-[9px] text-[#A1A1AA]">
-                  Technicians
+                <div className="rounded border border-[#BFDBFE] bg-[#EFF6FF] px-1.5 py-0.5 text-[8px] font-semibold text-[#2563EB]">
+                  Status Board
                 </div>
               </div>
-              <div className="rounded-md border border-[#F5B91B]/25 bg-[#F5B91B]/10 px-2 py-1 text-[9px] font-medium text-[#F5B91B]">
-                Live Status Board
-              </div>
-            </div>
+            ) : null}
 
-            {/* Job Tracking Rows */}
-            <div className="col-span-12 sm:col-span-8 flex flex-col justify-between gap-2">
+            <div
+              className={`flex flex-col justify-between gap-1.5 ${
+                compact ? "col-span-12" : "col-span-12 sm:col-span-8"
+              }`}
+            >
               <div className="grid grid-cols-3 gap-1.5">
-                <div className="rounded-md border border-white/10 bg-white/[0.04] p-1.5">
-                  <div className="text-[8px] text-[#A1A1AA]">Intake</div>
-                  <div className="text-[11px] font-bold text-[#F8FAFC]">Requests</div>
+                <div className="rounded-md border border-[#E5E7EB] bg-[#F8FAFC] p-1.5">
+                  <div className="text-[7.5px] text-[#52525B]">Intake</div>
+                  <div className="text-[10px] font-bold text-[#171717]">Requests</div>
                 </div>
-                <div className="rounded-md border border-sky-400/25 bg-sky-500/10 p-1.5">
-                  <div className="text-[8px] text-sky-200">Workflow</div>
-                  <div className="text-[11px] font-bold text-sky-300">Tracking</div>
+                <div className="rounded-md border border-[#BFDBFE] bg-[#EFF6FF] p-1.5">
+                  <div className="text-[7.5px] text-[#2563EB]">Workflow</div>
+                  <div className="text-[10px] font-bold text-[#1D4ED8]">Tracking</div>
                 </div>
-                <div className="rounded-md border border-[#F5B91B]/25 bg-[#F5B91B]/10 p-1.5">
-                  <div className="text-[8px] text-[#F5B91B]/80">Control</div>
-                  <div className="text-[11px] font-bold text-[#F5B91B]">Dashboard</div>
+                <div className="rounded-md border border-[#E5E7EB] bg-[#F8FAFC] p-1.5">
+                  <div className="text-[7.5px] text-[#52525B]">Control</div>
+                  <div className="text-[10px] font-bold text-[#171717]">Dashboard</div>
                 </div>
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 {[
-                  { id: "#AF-204", label: "HVAC Diagnostic", status: "In Progress", tone: "text-sky-300 bg-sky-500/15" },
-                  { id: "#AF-205", label: "Electrical Check", status: "Dispatched", tone: "text-[#F5B91B] bg-[#F5B91B]/15" },
-                  ...(compact
-                    ? []
-                    : [{ id: "#AF-206", label: "Appliance Repair", status: "Completed", tone: "text-emerald-300 bg-emerald-500/15" }]),
+                  {
+                    id: "#AF-204",
+                    label: "HVAC Diagnostic",
+                    status: "Active",
+                    tone: "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]",
+                  },
+                  {
+                    id: "#AF-205",
+                    label: "Appliance Repair",
+                    status: "Done",
+                    tone: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                  },
                 ].map((job) => (
                   <div
                     key={job.id}
-                    className="flex items-center justify-between rounded-md border border-white/[0.07] bg-white/[0.03] px-2.5 py-1.5 text-[10px]"
+                    className="flex items-center justify-between rounded-md border border-[#E5E7EB] bg-white px-2 py-1 text-[9px]"
                   >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-mono text-[9px] text-[#A1A1AA]">{job.id}</span>
-                      <span className="truncate font-medium text-[#F8FAFC]">{job.label}</span>
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <span className="font-mono text-[8px] text-[#71717A]">{job.id}</span>
+                      <span className="truncate font-semibold text-[#171717]">
+                        {job.label}
+                      </span>
                     </div>
-                    <span className={`shrink-0 rounded px-1.5 py-0.5 text-[8.5px] font-semibold ${job.tone}`}>
+                    <span
+                      className={`shrink-0 rounded border px-1.5 py-0.5 text-[8px] font-semibold ${job.tone}`}
+                    >
                       {job.status}
                     </span>
                   </div>
@@ -122,93 +125,92 @@ export function ProjectVisual({
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#0E1218] select-none">
+    <div className="relative h-full w-full overflow-hidden bg-[#F5F6F8] select-none">
       {project.image ? (
         <Image
           src={project.image}
           alt={`${project.title} — ${project.subtitle}`}
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
           priority={priority}
           loading={priority ? "eager" : "lazy"}
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
       ) : null}
 
-      {/* Atmospheric Dark Gradient Overlay */}
+      {/* Clean Subtle Bottom Scrim for Legible UI Chip */}
       <div
-        className="absolute inset-0 bg-gradient-to-t from-[#080A0D] via-[#080A0D]/55 to-[#080A0D]/20"
+        className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/15 to-transparent"
         aria-hidden="true"
       />
 
-      {/* Crisp UI Overlay Mockup tailored to each project */}
       {project.slug === "serva" && (
-        <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2">
-          <div className="rounded-lg border border-white/15 bg-[#0B0E13]/85 px-3 py-2 backdrop-blur-md">
-            <div className="text-[9px] font-semibold uppercase tracking-wider text-[#F5B91B]">
+        <div className="absolute inset-x-2.5 bottom-2.5 flex items-end justify-between gap-2">
+          <div className="rounded-lg bg-white/95 px-2.5 py-1.5 shadow-sm">
+            <div className="text-[8.5px] font-bold uppercase tracking-wider text-[#2563EB]">
               Digital Menu
             </div>
-            <div className="text-xs font-semibold text-[#F8FAFC]">
-              Order &amp; Kitchen Queue
+            <div className="text-[11px] font-semibold text-[#171717]">
+              Order Queue
             </div>
           </div>
-          <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#F5B91B]/40 bg-[#F5B91B] px-2.5 py-1.5 text-[10px] font-bold text-[#080A0D] shadow-lg">
+          <div className="inline-flex items-center gap-1 rounded-lg bg-[#2563EB] px-2.5 py-1.5 text-[10px] font-semibold text-white shadow-sm">
             <ShoppingBag className="h-3 w-3" aria-hidden="true" />
-            <span>Cart Workflow</span>
+            <span>Cart UI</span>
           </div>
         </div>
       )}
 
       {project.slug === "sidr-chalets" && (
-        <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2">
-          <div className="rounded-lg border border-white/15 bg-[#0B0E13]/85 px-3 py-2 backdrop-blur-md">
-            <div className="flex items-center gap-1.5 text-[10px] font-semibold text-[#F5B91B]">
-              <Globe2 className="h-3 w-3" aria-hidden="true" />
+        <div className="absolute inset-x-2.5 bottom-2.5 flex items-end justify-between gap-2">
+          <div className="rounded-lg bg-white/95 px-2.5 py-1.5 shadow-sm">
+            <div className="flex items-center gap-1 text-[9px] font-bold text-[#2563EB]">
+              <Globe2 className="h-2.5 w-2.5" aria-hidden="true" />
               <span>EN / العربية RTL</span>
             </div>
-            <div className="mt-0.5 text-xs font-semibold text-[#F8FAFC]" dir="rtl">
-              شاليهات سدر — حجز فوري
+            <div className="text-[11px] font-semibold text-[#171717]" dir="rtl">
+              شاليهات سدر
             </div>
           </div>
-          <div className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-[#11151B]/90 px-2.5 py-1.5 text-[10px] font-semibold text-[#F8FAFC] backdrop-blur-md">
-            <CalendarCheck className="h-3 w-3 text-[#F5B91B]" aria-hidden="true" />
-            <span>Booking UI</span>
+          <div className="inline-flex items-center gap-1 rounded-lg bg-white/95 px-2 py-1.5 text-[10px] font-semibold text-[#171717] shadow-sm">
+            <CalendarCheck className="h-3 w-3 text-[#2563EB]" aria-hidden="true" />
+            <span>Booking</span>
           </div>
         </div>
       )}
 
       {project.slug === "clearnest" && (
-        <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2">
-          <div className="rounded-lg border border-white/15 bg-[#0B0E13]/85 px-3 py-2 backdrop-blur-md">
-            <div className="flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-400">
-              <Sparkles className="h-3 w-3" aria-hidden="true" />
-              <span>Service Showcase</span>
+        <div className="absolute inset-x-2.5 bottom-2.5 flex items-end justify-between gap-2">
+          <div className="rounded-lg bg-white/95 px-2.5 py-1.5 shadow-sm">
+            <div className="flex items-center gap-1 text-[8.5px] font-bold uppercase tracking-wider text-[#2563EB]">
+              <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
+              <span>Services</span>
             </div>
-            <div className="text-xs font-semibold text-[#F8FAFC]">
-              Home &amp; Office Cleaning
+            <div className="text-[11px] font-semibold text-[#171717]">
+              Home &amp; Office
             </div>
           </div>
-          <div className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/35 bg-emerald-500/20 px-2.5 py-1.5 text-[10px] font-semibold text-emerald-200 backdrop-blur-md">
-            <ClipboardCheck className="h-3 w-3" aria-hidden="true" />
-            <span>Inquiry Form</span>
+          <div className="inline-flex items-center gap-1 rounded-lg bg-white/95 px-2 py-1.5 text-[10px] font-semibold text-[#171717] shadow-sm">
+            <ClipboardCheck className="h-3 w-3 text-[#2563EB]" aria-hidden="true" />
+            <span>Inquiries</span>
           </div>
         </div>
       )}
 
       {project.slug === "shahzeb-gold-gym" && (
-        <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2">
-          <div className="rounded-lg border border-[#F5B91B]/25 bg-[#0B0E13]/88 px-3 py-2 backdrop-blur-md">
-            <div className="flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-wider text-[#F5B91B]">
-              <Dumbbell className="h-3 w-3" aria-hidden="true" />
-              <span>Plans &amp; Members</span>
+        <div className="absolute inset-x-2.5 bottom-2.5 flex items-end justify-between gap-2">
+          <div className="rounded-lg bg-white/95 px-2.5 py-1.5 shadow-sm">
+            <div className="flex items-center gap-1 text-[8.5px] font-bold uppercase tracking-wider text-[#2563EB]">
+              <Dumbbell className="h-2.5 w-2.5" aria-hidden="true" />
+              <span>Plans &amp; Ops</span>
             </div>
-            <div className="text-xs font-semibold text-[#F8FAFC]">
-              Gym Management Dashboard
+            <div className="text-[11px] font-semibold text-[#171717]">
+              Gym Dashboard
             </div>
           </div>
-          <div className="inline-flex items-center gap-1 rounded-lg border border-[#F5B91B]/40 bg-[#F5B91B]/15 px-2.5 py-1.5 text-[10px] font-semibold text-[#F5B91B] backdrop-blur-md">
+          <div className="inline-flex items-center gap-1 rounded-lg bg-[#2563EB] px-2 py-1.5 text-[10px] font-semibold text-white shadow-sm">
             <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-            <span>Active Tiers</span>
+            <span>Members</span>
           </div>
         </div>
       )}

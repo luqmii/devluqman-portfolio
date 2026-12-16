@@ -23,115 +23,125 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-20 overflow-hidden bg-[#080A0D] py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-20 bg-white py-14 sm:py-16 lg:py-20"
     >
-      <div
-        className="pointer-events-none absolute -bottom-24 right-0 h-96 w-96 rounded-full bg-[#F5B91B]/[0.07] blur-[120px]"
-        aria-hidden="true"
-      />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+        {/* Top Reference-Style Call-to-Action Banner */}
+        <Reveal>
+          <div className="rounded-2xl border border-[#BFDBFE] bg-gradient-to-r from-[#EFF6FF] via-[#F8FAFC] to-[#EFF6FF] p-6 shadow-[0_10px_32px_-18px_rgba(37,99,235,0.2)] sm:p-8">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-xl space-y-2">
+                <h2 className="text-2xl font-extrabold tracking-tight text-[#171717] sm:text-3xl">
+                  Have a Project in Mind?{" "}
+                  <span className="text-[#2563EB]">Let&apos;s Build It Together.</span>
+                </h2>
+                <p className="text-sm leading-relaxed text-[#52525B] sm:text-base">
+                  Tell me about your idea. Let&apos;s discuss how I can help
+                  bring it to life.
+                </p>
+              </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Direct Channels & Copy */}
-          <Reveal className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F5B91B]">
-              <span className="h-[2px] w-7 rounded-full bg-[#F5B91B]" aria-hidden="true" />
-              <span>Contact</span>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={SITE_CONFIG.contact.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(37,99,235,0.55)] transition-all hover:bg-[#1D4ED8] sm:w-auto"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+                <a
+                  href="#contact-form-panel"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-5 py-3 text-sm font-semibold text-[#171717] transition-colors hover:border-[#2563EB]/45 hover:text-[#2563EB] sm:w-auto"
+                >
+                  <Mail className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+                  <span>Contact Me</span>
+                </a>
+              </div>
             </div>
+          </div>
+        </Reveal>
 
-            <h2 className="text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
-              Have a Project in Mind?{" "}
-              <span className="text-[#F5B91B]">Let&apos;s Build It Together.</span>
-            </h2>
-
-            <p className="text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
-              Tell me about your idea. Let&apos;s discuss how I can help bring it
-              to life.
-            </p>
-
-            {/* Direct Contact Cards */}
-            <div className="space-y-3 pt-2">
+        {/* Direct Contact Channels + Functional Contact Form */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5 space-y-4">
+            <div className="space-y-3">
               <a
                 href={SITE_CONFIG.contact.mailto}
-                className="group flex items-center justify-between rounded-2xl border border-white/[0.08] bg-[#11151B]/80 p-4 transition-all hover:border-[#F5B91B]/45"
+                className="group flex items-center justify-between rounded-2xl border border-[#E5E7EB] bg-[#F5F6F8]/70 p-4 transition-all hover:border-[#2563EB]/45 hover:bg-white hover:shadow-sm"
               >
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#F5B91B]/25 bg-[#F5B91B]/10 text-[#F5B91B]">
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB]">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-medium text-[#A1A1AA]">
-                      Email
-                    </div>
-                    <div className="truncate text-sm font-semibold text-[#F8FAFC] group-hover:text-[#F5B91B] transition-colors">
+                    <div className="text-xs font-medium text-[#52525B]">Email</div>
+                    <div className="truncate text-sm font-semibold text-[#171717] transition-colors group-hover:text-[#2563EB]">
                       {SITE_CONFIG.contact.email}
                     </div>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#A1A1AA] group-hover:text-[#F5B91B]" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#52525B] group-hover:text-[#2563EB]" aria-hidden="true" />
               </a>
 
               <a
                 href={SITE_CONFIG.contact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-2xl border border-white/[0.08] bg-[#11151B]/80 p-4 transition-all hover:border-[#F5B91B]/45"
+                className="group flex items-center justify-between rounded-2xl border border-[#E5E7EB] bg-[#F5F6F8]/70 p-4 transition-all hover:border-[#2563EB]/45 hover:bg-white hover:shadow-sm"
               >
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#F5B91B]/25 bg-[#F5B91B]/10 text-[#F5B91B]">
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB]">
                     <MessageCircle className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-medium text-[#A1A1AA]">
-                      WhatsApp
-                    </div>
-                    <div className="truncate text-sm font-semibold text-[#F8FAFC] group-hover:text-[#F5B91B] transition-colors">
+                    <div className="text-xs font-medium text-[#52525B]">WhatsApp</div>
+                    <div className="truncate text-sm font-semibold text-[#171717] transition-colors group-hover:text-[#2563EB]">
                       {SITE_CONFIG.contact.whatsappDisplay}
                     </div>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#A1A1AA] group-hover:text-[#F5B91B]" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#52525B] group-hover:text-[#2563EB]" aria-hidden="true" />
               </a>
 
               <a
                 href={SITE_CONFIG.contact.tiktokUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-2xl border border-white/[0.08] bg-[#11151B]/80 p-4 transition-all hover:border-[#F5B91B]/45"
+                className="group flex items-center justify-between rounded-2xl border border-[#E5E7EB] bg-[#F5F6F8]/70 p-4 transition-all hover:border-[#2563EB]/45 hover:bg-white hover:shadow-sm"
               >
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#F5B91B]/25 bg-[#F5B91B]/10 text-[#F5B91B]">
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB]">
                     <TikTokIcon className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-medium text-[#A1A1AA]">
-                      TikTok
-                    </div>
-                    <div className="truncate text-sm font-semibold text-[#F8FAFC] group-hover:text-[#F5B91B] transition-colors">
+                    <div className="text-xs font-medium text-[#52525B]">TikTok</div>
+                    <div className="truncate text-sm font-semibold text-[#171717] transition-colors group-hover:text-[#2563EB]">
                       {SITE_CONFIG.contact.tiktokHandle}
                     </div>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#A1A1AA] group-hover:text-[#F5B91B]" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#52525B] group-hover:text-[#2563EB]" aria-hidden="true" />
               </a>
             </div>
 
-            {/* Experience & Location Mini Strip */}
-            <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-[#A1A1AA]">
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#11151B] px-3 py-1.5 text-[#F8FAFC]">
-                <MapPin className="h-3.5 w-3.5 text-[#F5B91B]" aria-hidden="true" />
-                <span>Based in Pakistan • Remote Worldwide</span>
+            <div className="flex flex-wrap items-center gap-2.5 pt-1 text-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#F5F6F8] px-3 py-2 font-medium text-[#171717]">
+                <MapPin className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
+                <span>Pakistan • Remote Worldwide</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#F5B91B]/30 bg-[#F5B91B]/10 px-3 py-1.5 font-semibold text-[#F5B91B]">
+              <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-2 font-semibold text-[#2563EB]">
                 <Award className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{SITE_CONFIG.experienceBadge}</span>
               </span>
             </div>
           </Reveal>
 
-          {/* Right Form Column */}
-          <Reveal delay={0.08} className="lg:col-span-7">
-            <ContactForm />
+          <Reveal delay={0.06} className="lg:col-span-7">
+            <div id="contact-form-panel">
+              <ContactForm />
+            </div>
           </Reveal>
         </div>
       </div>

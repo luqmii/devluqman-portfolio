@@ -115,7 +115,7 @@ npm run start
 1. Push the `devluqman-portfolio` repository to GitHub.
 2. Import the repository in [Vercel](https://vercel.com/new).
 3. Add environment variables in **Project Settings -> Environment Variables**:
-   - `NEXT_PUBLIC_SITE_URL` (your deployed domain, e.g. `https://devluqman.vercel.app`)
+   - `NEXT_PUBLIC_SITE_URL` (your deployed domain, e.g. `https://devluqman-portfolio.vercel.app`)
    - `CONTACT_TO_EMAIL=dolphinkhan698@gmail.com`
    - Either `RESEND_API_KEY` (+ optional `RESEND_FROM_EMAIL`) **or** `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`
 4. Click **Deploy**. Vercel automatically handles Next.js App Router builds, image optimization, and serverless API routes.

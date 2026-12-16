@@ -18,7 +18,7 @@ import { SITE_CONFIG } from "@/data/site";
 import type { ExperienceCapability } from "@/types";
 
 function CapabilityIcon({ icon }: { icon: ExperienceCapability["icon"] }) {
-  const iconClass = "h-5 w-5 text-[#F5B91B]";
+  const iconClass = "h-5 w-5 text-[#2563EB]";
   switch (icon) {
     case "layout":
       return <Layout className={iconClass} aria-hidden="true" />;
@@ -42,25 +42,18 @@ function CapabilityIcon({ icon }: { icon: ExperienceCapability["icon"] }) {
 export function ExperienceSection() {
   return (
     <section
-      id="experience"
-      className="relative scroll-mt-20 py-16 sm:py-20 lg:py-24"
+      id="experience-overview"
+      className="scroll-mt-20 border-b border-[#E5E7EB] bg-white py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Practical Background"
-          title={
-            <>
-              <span className="text-[#F5B91B]">1+ Year</span> of Hands-on
-              Experience
-            </>
-          }
-          description="Over a year of consistent hands-on web development focused on building responsive websites, booking flows, API integrations, and interactive dashboards."
+          title="1+ Year of Hands-on Experience"
+          description="Hands-on web development focused on responsive websites, booking flows, API integrations, and dashboards."
           action={
-            <div className="inline-flex items-center gap-2.5 rounded-2xl border border-[#F5B91B]/45 bg-gradient-to-r from-[#F5B91B]/18 to-[#11151B] px-4 py-2.5 shadow-[0_0_28px_-10px_rgba(245,185,27,0.45)]">
-              <Award className="h-5 w-5 text-[#F5B91B]" aria-hidden="true" />
-              <span className="text-sm font-bold text-[#F5B91B]">
-                {SITE_CONFIG.experienceBadge}
-              </span>
+            <div className="inline-flex items-center gap-2 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-2 text-sm font-bold text-[#2563EB]">
+              <Award className="h-4 w-4" aria-hidden="true" />
+              <span>{SITE_CONFIG.experienceBadge}</span>
             </div>
           }
         />
@@ -68,14 +61,14 @@ export function ExperienceSection() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {EXPERIENCE_CAPABILITIES.map((cap, index) => (
             <Reveal key={cap.title} delay={index * 0.04}>
-              <div className="group flex h-full flex-col rounded-2xl border border-white/[0.08] bg-[#11151B]/80 p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5B91B]/40">
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-[#F5B91B]/25 bg-[#F5B91B]/10 transition-colors group-hover:bg-[#F5B91B]/20">
+              <div className="flex h-full flex-col rounded-2xl border border-[#E5E7EB] bg-[#F5F6F8]/60 p-5">
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-[#BFDBFE] bg-[#EFF6FF]">
                   <CapabilityIcon icon={cap.icon} />
                 </div>
-                <h3 className="text-base font-bold text-[#F8FAFC] group-hover:text-[#F5B91B] transition-colors">
+                <h3 className="text-sm font-bold text-[#171717]">
                   {cap.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#52525B]">
                   {cap.description}
                 </p>
               </div>

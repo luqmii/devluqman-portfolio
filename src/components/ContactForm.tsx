@@ -78,18 +78,18 @@ export function ContactForm() {
   const fieldErrors = status?.fieldErrors;
 
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-[#11151B]/85 p-6 backdrop-blur-xl shadow-[0_24px_60px_-20px_rgba(0,0,0,0.75)] sm:p-8">
+    <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-[0_12px_36px_-18px_rgba(15,23,42,0.12)] sm:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-xl font-bold text-[#F8FAFC]">
+          <h3 className="text-xl font-bold text-[#171717]">
             Send a Project Inquiry
           </h3>
-          <p className="mt-1 text-sm text-[#A1A1AA]">
+          <p className="mt-1 text-sm text-[#52525B]">
             Share your goals and timeline — I respond clearly and promptly.
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           Open to Projects
         </span>
       </div>
@@ -113,7 +113,7 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="contact-name"
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#E4E4E7]"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3F3F46]"
             >
               Your Name
             </label>
@@ -128,10 +128,10 @@ export function ContactForm() {
               onChange={(e) => setName(e.target.value)}
               aria-invalid={Boolean(fieldErrors?.name)}
               aria-describedby={fieldErrors?.name ? "contact-name-error" : undefined}
-              className="w-full rounded-xl border border-white/10 bg-[#080A0D] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#71717A] transition-colors focus:border-[#F5B91B] focus:outline-none focus:ring-1 focus:ring-[#F5B91B]"
+              className="w-full rounded-xl border border-[#E5E7EB] bg-[#F5F6F8] px-4 py-3 text-sm text-[#171717] placeholder:text-[#71717A] transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
             />
             {fieldErrors?.name ? (
-              <p id="contact-name-error" className="mt-1.5 text-xs text-rose-400">
+              <p id="contact-name-error" className="mt-1.5 text-xs font-medium text-rose-600">
                 {fieldErrors.name}
               </p>
             ) : null}
@@ -140,7 +140,7 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="contact-email"
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#E4E4E7]"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3F3F46]"
             >
               Email Address
             </label>
@@ -155,10 +155,10 @@ export function ContactForm() {
               onChange={(e) => setEmail(e.target.value)}
               aria-invalid={Boolean(fieldErrors?.email)}
               aria-describedby={fieldErrors?.email ? "contact-email-error" : undefined}
-              className="w-full rounded-xl border border-white/10 bg-[#080A0D] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#71717A] transition-colors focus:border-[#F5B91B] focus:outline-none focus:ring-1 focus:ring-[#F5B91B]"
+              className="w-full rounded-xl border border-[#E5E7EB] bg-[#F5F6F8] px-4 py-3 text-sm text-[#171717] placeholder:text-[#71717A] transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
             />
             {fieldErrors?.email ? (
-              <p id="contact-email-error" className="mt-1.5 text-xs text-rose-400">
+              <p id="contact-email-error" className="mt-1.5 text-xs font-medium text-rose-600">
                 {fieldErrors.email}
               </p>
             ) : null}
@@ -168,7 +168,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-project-type"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#E4E4E7]"
+            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3F3F46]"
           >
             Project Type
           </label>
@@ -178,23 +178,25 @@ export function ContactForm() {
             value={projectType}
             onChange={(e) => setProjectType(e.target.value)}
             aria-invalid={Boolean(fieldErrors?.projectType)}
-            className="w-full rounded-xl border border-white/10 bg-[#080A0D] px-4 py-3 text-sm text-[#F8FAFC] transition-colors focus:border-[#F5B91B] focus:outline-none focus:ring-1 focus:ring-[#F5B91B]"
+            className="w-full rounded-xl border border-[#E5E7EB] bg-[#F5F6F8] px-4 py-3 text-sm text-[#171717] transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
           >
             {SITE_CONFIG.projectTypes.map((typeOption) => (
-              <option key={typeOption} value={typeOption} className="bg-[#11151B]">
+              <option key={typeOption} value={typeOption} className="bg-white text-[#171717]">
                 {typeOption}
               </option>
             ))}
           </select>
           {fieldErrors?.projectType ? (
-            <p className="mt-1.5 text-xs text-rose-400">{fieldErrors.projectType}</p>
+            <p className="mt-1.5 text-xs font-medium text-rose-600">
+              {fieldErrors.projectType}
+            </p>
           ) : null}
         </div>
 
         <div>
           <label
             htmlFor="contact-message"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#E4E4E7]"
+            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3F3F46]"
           >
             Project Details
           </label>
@@ -208,10 +210,10 @@ export function ContactForm() {
             onChange={(e) => setMessage(e.target.value)}
             aria-invalid={Boolean(fieldErrors?.message)}
             aria-describedby={fieldErrors?.message ? "contact-message-error" : undefined}
-            className="w-full resize-y rounded-xl border border-white/10 bg-[#080A0D] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#71717A] transition-colors focus:border-[#F5B91B] focus:outline-none focus:ring-1 focus:ring-[#F5B91B]"
+            className="w-full resize-y rounded-xl border border-[#E5E7EB] bg-[#F5F6F8] px-4 py-3 text-sm text-[#171717] placeholder:text-[#71717A] transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
           />
           {fieldErrors?.message ? (
-            <p id="contact-message-error" className="mt-1.5 text-xs text-rose-400">
+            <p id="contact-message-error" className="mt-1.5 text-xs font-medium text-rose-600">
               {fieldErrors.message}
             </p>
           ) : null}
@@ -224,17 +226,23 @@ export function ContactForm() {
             aria-live="polite"
             className={`rounded-xl border p-4 text-sm ${
               status.ok
-                ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-200"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-900"
                 : status.code === "EMAIL_NOT_CONFIGURED"
-                  ? "border-[#F5B91B]/40 bg-[#F5B91B]/10 text-[#FDE68A]"
-                  : "border-rose-500/35 bg-rose-500/10 text-rose-200"
+                  ? "border-amber-200 bg-amber-50 text-amber-900"
+                  : "border-rose-200 bg-rose-50 text-rose-900"
             }`}
           >
             <div className="flex items-start gap-2.5">
               {status.ok ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
               ) : (
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F5B91B]" />
+                <AlertCircle
+                  className={`mt-0.5 h-4 w-4 shrink-0 ${
+                    status.code === "EMAIL_NOT_CONFIGURED"
+                      ? "text-amber-600"
+                      : "text-rose-600"
+                  }`}
+                />
               )}
               <div className="space-y-2.5">
                 <p className="leading-relaxed">{status.message}</p>
@@ -246,16 +254,16 @@ export function ContactForm() {
                       href={fallbacks.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#F5B91B] px-3 py-1.5 text-xs font-bold text-[#080A0D] transition-colors hover:bg-[#FBBF24]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
                     >
                       <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Send Pre-filled via WhatsApp</span>
                     </a>
                     <a
                       href={fallbacks.mailtoUrl}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-[#080A0D] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#F5B91B]/60"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#171717] transition-colors hover:border-[#2563EB]/50 hover:text-[#2563EB]"
                     >
-                      <Mail className="h-3.5 w-3.5 text-[#F5B91B]" aria-hidden="true" />
+                      <Mail className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
                       <span>Open Pre-filled Email</span>
                     </a>
                   </div>
@@ -269,7 +277,7 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F5B91B] px-6 py-3.5 text-sm font-bold text-[#080A0D] shadow-[0_10px_30px_-10px_rgba(245,185,27,0.55)] transition-all duration-200 hover:bg-[#FBBF24] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(37,99,235,0.55)] transition-all duration-200 hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
           >
             {isSubmitting ? (
               <>
@@ -289,16 +297,16 @@ export function ContactForm() {
               href={SITE_CONFIG.contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#080A0D] px-4 py-3 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#F5B91B]/50 hover:text-[#F5B91B] sm:flex-initial"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F5F6F8] px-4 py-3 text-xs font-semibold text-[#171717] transition-colors hover:border-[#2563EB]/50 hover:bg-[#EFF6FF] hover:text-[#2563EB] sm:flex-initial"
             >
-              <MessageCircle className="h-4 w-4 text-[#F5B91B]" aria-hidden="true" />
-              <span>WhatsApp</span>
+              <MessageCircle className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+              <span>Chat on WhatsApp</span>
             </a>
             <a
               href={SITE_CONFIG.contact.mailto}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#080A0D] px-4 py-3 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#F5B91B]/50 hover:text-[#F5B91B] sm:flex-initial"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F5F6F8] px-4 py-3 text-xs font-semibold text-[#171717] transition-colors hover:border-[#2563EB]/50 hover:bg-[#EFF6FF] hover:text-[#2563EB] sm:flex-initial"
             >
-              <Mail className="h-4 w-4 text-[#F5B91B]" aria-hidden="true" />
+              <Mail className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
               <span>Email</span>
             </a>
           </div>
