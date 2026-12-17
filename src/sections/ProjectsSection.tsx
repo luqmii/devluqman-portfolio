@@ -46,16 +46,21 @@ export function ProjectsSection() {
                 {/* Card Body */}
                 <div className="flex flex-1 flex-col justify-between p-4">
                   <div>
-                    <div className="mb-2 flex items-center justify-between gap-2">
+                    <div className="mb-2 flex flex-wrap items-center gap-1.5">
                       <span
-                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${
+                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold whitespace-nowrap ${
                           project.isLiveDemo
                             ? "border border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB]"
                             : "border border-[#E5E7EB] bg-[#F5F6F8] text-[#52525B]"
                         }`}
                       >
-                        {project.isLiveDemo ? "Personal • Live" : "Demo Project"}
+                        {project.badgeLabel}
                       </span>
+                      {project.secondaryBadge ? (
+                        <span className="inline-flex items-center rounded-full border border-[#E5E7EB] bg-[#F5F6F8] px-2.5 py-0.5 text-[10.5px] font-semibold whitespace-nowrap text-[#3F3F46]">
+                          {project.secondaryBadge}
+                        </span>
+                      ) : null}
                     </div>
 
                     <h3 className="text-base font-bold tracking-tight text-[#171717] transition-colors group-hover:text-[#2563EB]">
@@ -65,6 +70,11 @@ export function ProjectsSection() {
                     <p className="mt-1.5 text-xs leading-relaxed text-[#52525B]">
                       {project.description}
                     </p>
+                    {project.cardNote ? (
+                      <p className="mt-1.5 text-[11px] leading-snug text-[#71717A]">
+                        {project.cardNote}
+                      </p>
+                    ) : null}
                   </div>
 
                   {/* Consistent Bottom Action Links */}

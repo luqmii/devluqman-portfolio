@@ -6,12 +6,18 @@ export const PROJECTS: Project[] = [
     title: "AIRFIX",
     subtitle: "Service Management & Job Tracking Platform",
     category: "Full-Stack Web Application",
-    badgeLabel: "Personal Project • Live Demo",
+    badgeLabel: "Personal Demo",
+    secondaryBadge: "Live Preview",
     isLiveDemo: true,
     liveUrl: "https://airfix-service.vercel.app/",
     summary:
-      "Service management and job tracking platform featuring customer service requests, structured job status tracking, and an operational admin dashboard.",
-    description: "Service management and job tracking platform.",
+      "Self-developed personal demo project publicly accessible as a live preview. Showcases service requests, simulated job tracking workflows, and an admin dashboard using sample demo data only — not real customer data or a client production system.",
+    description:
+      "Service management and job tracking platform featuring a simulated demo workflow with sample data.",
+    cardNote:
+      "Self-developed personal demo with public live preview. All data shown is sample/demo data, not a real client production system.",
+    demoNotice:
+      "AIRFIX is a self-developed personal demo project publicly accessible as a live preview. All displayed requests, job tickets, and dashboard records use simulated sample data only — not real customer or business data, and not a deployed production system for a real client.",
     features: ["Service requests", "Job tracking", "Admin dashboard"],
     technologies: [
       "Next.js",
@@ -22,36 +28,36 @@ export const PROJECTS: Project[] = [
       "Authentication",
     ],
     highlights: [
-      { label: "Project Type", value: "Personal Project" },
-      { label: "Deployment", value: "Live on Vercel" },
-      { label: "Core Focus", value: "Service Ops & Tracking" },
+      { label: "Project Type", value: "Self-Developed Personal Demo" },
+      { label: "Availability", value: "Public Live Preview" },
+      { label: "Data Scope", value: "Sample / Demo Data Only" },
     ],
     problemStatement:
-      "Repair and field-service businesses often lose track of incoming service requests when managing jobs across scattered chat messages and spreadsheets. AIRFIX was designed as a practical personal project to centralize service intake, track active job stages, and give administrators a clean operational view.",
+      "Repair and field-service businesses often lose track of incoming service requests when managing jobs across scattered chat messages and spreadsheets. AIRFIX was built as a self-developed personal demo project to demonstrate a centralized service intake and simulated job-tracking workflow using sample data.",
     solutionArchitecture: [
-      "Structured customer service request submission with clear category, urgency, and device/issue details.",
-      "End-to-end job tracking lifecycle moving tickets cleanly from pending intake through inspection, repair, and completion.",
-      "Protected admin dashboard interface allowing staff to filter requests, update job status, and oversee workload.",
-      "Responsive layout engineered so technicians and managers can check updates smoothly on both desktop and mobile devices.",
+      "Simulated service request submission form demonstrating structured category, urgency, and issue intake with sample records.",
+      "End-to-end demo job tracking lifecycle moving sample tickets from pending intake through inspection, repair, and completion.",
+      "Admin dashboard demo view populated with sample data to filter requests, update ticket states, and inspect queue workload.",
+      "Responsive layout engineered so workflows can be previewed cleanly across desktop and mobile viewports.",
     ],
     userFlow: [
       {
         step: "01",
-        title: "Submit Service Request",
+        title: "Submit Sample Request",
         detail:
-          "Customers log service needs with structured issue details and receive a clear tracking reference.",
+          "Visitors can preview logging a simulated service request and receiving a demo tracking reference.",
       },
       {
         step: "02",
-        title: "Track Job Progress",
+        title: "Track Demo Job Progress",
         detail:
-          "Live status milestones give clarity on inspection, active repair, and completion readiness.",
+          "Simulated status milestones illustrate inspection, active repair, and completion stages using sample data.",
       },
       {
         step: "03",
-        title: "Admin Operations Control",
+        title: "Preview Admin Dashboard",
         detail:
-          "Administrators manage tickets, update job states, and review service queue priorities in one dashboard.",
+          "Explore how administrators filter sample tickets, update demo job states, and review queue priorities.",
       },
     ],
     accentHex: "#38BDF8",

@@ -1,4 +1,4 @@
-export type ProjectBadge = "Personal Project • Live Demo" | "Demo Project";
+export type ProjectBadge = "Personal Demo" | "Demo Project";
 
 export interface ProjectHighlight {
   label: string;
@@ -17,10 +17,13 @@ export interface Project {
   subtitle: string;
   category: string;
   badgeLabel: ProjectBadge;
+  secondaryBadge?: string;
   isLiveDemo: boolean;
   liveUrl?: string;
   summary: string;
   description: string;
+  cardNote?: string;
+  demoNotice?: string;
   features: string[];
   technologies: string[];
   highlights: ProjectHighlight[];

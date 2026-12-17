@@ -78,15 +78,22 @@ async function ProjectCaseStudyContent({
             <span>All Projects</span>
           </Link>
 
-          <span
-            className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${
-              project.isLiveDemo
-                ? "border border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB]"
-                : "border border-[#E5E7EB] bg-white text-[#52525B]"
-            }`}
-          >
-            {project.badgeLabel}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${
+                project.isLiveDemo
+                  ? "border border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB]"
+                  : "border border-[#E5E7EB] bg-white text-[#52525B]"
+              }`}
+            >
+              {project.badgeLabel}
+            </span>
+            {project.secondaryBadge ? (
+              <span className="inline-flex items-center rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-xs font-semibold text-[#3F3F46]">
+                {project.secondaryBadge}
+              </span>
+            ) : null}
+          </div>
         </div>
 
         {/* Header */}
@@ -103,6 +110,15 @@ async function ProjectCaseStudyContent({
           <p className="max-w-3xl text-base leading-relaxed text-[#52525B]">
             {project.summary}
           </p>
+
+          {project.demoNotice ? (
+            <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-3 text-sm leading-relaxed text-[#1E3A8A]">
+              <strong className="font-semibold text-[#2563EB]">
+                Demo &amp; Sample Data Notice:{" "}
+              </strong>
+              {project.demoNotice}
+            </div>
+          ) : null}
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             {project.liveUrl ? (

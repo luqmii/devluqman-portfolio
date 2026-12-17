@@ -73,15 +73,22 @@ export function ProjectsDirectory({ projects }: { projects: Project[] }) {
             <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
               <div>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <span
-                    className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                      project.isLiveDemo
-                        ? "border border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB]"
-                        : "border border-[#E5E7EB] bg-[#F5F6F8] text-[#52525B]"
-                    }`}
-                  >
-                    {project.badgeLabel}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap ${
+                        project.isLiveDemo
+                          ? "border border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB]"
+                          : "border border-[#E5E7EB] bg-[#F5F6F8] text-[#52525B]"
+                      }`}
+                    >
+                      {project.badgeLabel}
+                    </span>
+                    {project.secondaryBadge ? (
+                      <span className="inline-flex items-center rounded-full border border-[#E5E7EB] bg-[#F5F6F8] px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-[#3F3F46]">
+                        {project.secondaryBadge}
+                      </span>
+                    ) : null}
+                  </div>
                   <span className="text-[11px] font-medium text-[#52525B]">
                     {project.category}
                   </span>
