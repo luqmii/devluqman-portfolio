@@ -18,6 +18,22 @@ export const SERVICES: ServiceItem[] = [
     icon: "layers",
   },
   {
+    id: "web-platforms-backend",
+    title: "Web Platforms & Backend Systems",
+    description:
+      "I build custom web platforms, portals, backend systems and dashboards that power mobile applications and digital products.",
+    deliverables: ["API endpoints", "Admin portals", "Relational data"],
+    icon: "server",
+  },
+  {
+    id: "saas-web-applications",
+    title: "SaaS & Web-Based Applications",
+    description:
+      "I develop scalable web-based software, subscription platforms, user accounts and management systems tailored to business needs.",
+    deliverables: ["User accounts", "Subscription flows", "Management UI"],
+    icon: "app-window",
+  },
+  {
     id: "booking-systems",
     title: "Booking Systems",
     description:

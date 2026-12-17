@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import {
+  AppWindow,
   ArrowRight,
   CalendarCheck2,
   Globe,
@@ -10,6 +11,7 @@ import {
   Layers,
   LayoutDashboard,
   RefreshCw,
+  Server,
   UtensilsCrossed,
 } from "lucide-react";
 import { Reveal, SectionHeader } from "@/components/MotionPrimitives";
@@ -23,6 +25,10 @@ function ServiceIcon({ icon }: { icon: ServiceItem["icon"] }) {
       return <Globe className={cls} aria-hidden="true" />;
     case "layers":
       return <Layers className={cls} aria-hidden="true" />;
+    case "server":
+      return <Server className={cls} aria-hidden="true" />;
+    case "app-window":
+      return <AppWindow className={cls} aria-hidden="true" />;
     case "calendar":
       return <CalendarCheck2 className={cls} aria-hidden="true" />;
     case "layout-dashboard":
@@ -58,19 +64,33 @@ export function ServicesSection() {
           }
         />
 
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+        {/* Balanced 3x3 grid on desktop, 2-col on tablet, 1-col on mobile */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((service, index) => (
-            <Reveal key={service.id} delay={index * 0.04} className="h-full">
-              <div className="group flex h-full flex-col rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-[0_4px_16px_-8px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-1 hover:border-[#2563EB]/45 hover:shadow-[0_14px_28px_-14px_rgba(37,99,235,0.2)] sm:items-center sm:text-center">
-                <div className="mb-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] transition-transform duration-200 group-hover:scale-105">
-                  <ServiceIcon icon={service.icon} />
+            <Reveal key={service.id} delay={index * 0.03} className="h-full">
+              <div className="group flex h-full flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-[0_4px_16px_-8px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-1 hover:border-[#2563EB]/45 hover:shadow-[0_14px_28px_-14px_rgba(37,99,235,0.2)]">
+                <div>
+                  <div className="mb-3.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] transition-transform duration-200 group-hover:scale-105">
+                    <ServiceIcon icon={service.icon} />
+                  </div>
+                  <h3 className="text-base font-bold leading-snug text-[#171717] transition-colors group-hover:text-[#2563EB]">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
+                    {service.description}
+                  </p>
                 </div>
-                <h3 className="text-sm font-bold leading-snug text-[#171717] transition-colors group-hover:text-[#2563EB]">
-                  {service.title}
-                </h3>
-                <p className="mt-1.5 text-[11.5px] leading-snug text-[#52525B]">
-                  {service.deliverables.join(" · ")}
-                </p>
+
+                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#E5E7EB] pt-3.5">
+                  {service.deliverables.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-lg border border-[#E5E7EB] bg-[#F5F6F8] px-2.5 py-1 text-[11px] font-medium text-[#171717]"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
             </Reveal>
           ))}

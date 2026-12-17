@@ -81,7 +81,9 @@ export interface ServiceItem {
     | "layout-dashboard"
     | "utensils"
     | "refresh"
-    | "languages";
+    | "languages"
+    | "server"
+    | "app-window";
 }
 
 export interface ProcessStep {

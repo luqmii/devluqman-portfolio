@@ -53,6 +53,8 @@ export const SITE_CONFIG = {
   projectTypes: [
     "Business Website Development",
     "Custom Web Application",
+    "Web Platform & Backend System",
+    "SaaS & Web-Based Application",
     "Booking System",
     "Admin Dashboard",
     "Restaurant Website & Ordering System",
